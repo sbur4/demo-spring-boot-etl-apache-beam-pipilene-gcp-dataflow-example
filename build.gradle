@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '3.5.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'org.example.SpringBootDemoApplication'
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+    gradlePluginPortal()
+}
+
+dependencies {
+    // *** spring ***
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+//    implementation 'org.springframework.boot:spring-boot-starter-batch'
+//    implementation 'org.springframework.cloud:spring-cloud-task-batch'
+
+    // *** dataflow ***
+    implementation platform( 'org.springframework.cloud:spring-cloud-dependencies:2025.1.0-M1')
+
+    // *** dataflow ***
+    implementation 'org.springframework.cloud:spring-cloud-dataflow-core:2.11.5'
+    implementation 'org.springframework.cloud:spring-cloud-dataflow-rest-client:2.11.5'
+
+    // *** gcp ***
+//    implementation platform("com.google.cloud:spring-cloud-gcp-dependencies:$spring_cloud_gcp_version")
+//    implementation "com.google.api-client:google-api-client:$google_api_client_version"
+//    implementation "com.google.apis:google-api-services-dataflow:v1b3-rev20200305-1.30.9"
+//    implementation "com.google.auth:google-auth-library-oauth2-http"
+//    implementation "com.google.cloud:google-cloud-storage"
+//    implementation "com.google.cloud:spring-cloud-gcp-starter-pubsub"
+
+    // *** apache beam ***
+    implementation 'org.apache.beam:beam-sdks-java-core:2.66.0'
+    implementation 'org.apache.beam:beam-model-pipeline:2.66.0'
+    implementation 'org.apache.beam:beam-model-job-management:2.66.0'
+    implementation 'org.apache.beam:beam-sdks-java-io-google-cloud-platform:2.66.0'
+
+    implementation 'org.apache.beam:beam-runners-direct-java:2.66.0'
+    implementation 'org.apache.beam:beam-runners-core-java:2.66.0'
+    implementation 'org.apache.beam:beam-runners-java-job-service:2.66.0'
+    implementation 'org.apache.beam:beam-runners-google-cloud-dataflow-java:2.66.0'
+
+    // *** log4j2 ***
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+
+    // *** lombok ***
+    compileOnly group: 'org.projectlombok', name: 'lombok', version: '1.18.34'
+    annotationProcessor group: 'org.projectlombok', name: 'lombok', version: '1.18.34'
+
+}
